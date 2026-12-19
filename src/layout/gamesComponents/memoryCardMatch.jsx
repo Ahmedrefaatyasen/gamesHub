@@ -139,7 +139,7 @@ const MemoryCardMatch = () => {
   };
 
   return (
-    <div className="mt-20 flex min-h-[calc(100vh-5rem)] w-full flex-col items-center justify-center gap-4 bg-linear-to-br from-cyan-100 via-emerald-50 to-amber-100 p-6 text-slate-800">
+    <div className="flex min-h-96 w-full flex-col items-center justify-center gap-4 bg-linear-to-br from-cyan-100 via-emerald-50 to-amber-100 p-3 text-slate-800 sm:p-6">
       <h1 className="font-extrabold text-teal-950">Memory Card Match Game</h1>
       <p className="text-slate-600">flip cards to find matches</p>
       {hasWon && (
@@ -150,7 +150,7 @@ const MemoryCardMatch = () => {
           You won! You matched every pair.
         </p>
       )}
-      <dl className="grid grid-cols-3 gap-6 rounded-lg border border-teal-200 bg-white/80 px-5 py-3 text-center text-slate-700 shadow-md">
+      <dl className="grid w-full max-w-sm grid-cols-3 gap-2 rounded-lg border border-teal-200 bg-white/80 px-3 py-3 text-center text-slate-700 shadow-md sm:gap-6 sm:px-5">
         <div>
           <dt className="text-sm">Moves</dt>
           <dd className="font-bold text-teal-950">{moves}</dd>
@@ -168,14 +168,14 @@ const MemoryCardMatch = () => {
           </dd>
         </div>
       </dl>
-      <div>
-        <div className={`grid ${LEVELS[level].gridClass} gap-4`}>
+      <div className="w-full max-w-lg">
+        <div className={`grid ${LEVELS[level].gridClass} gap-1.5 sm:gap-4`}>
           {cardsArray.map((card) => (
             <button
               key={card.id}
               type="button"
               disabled={card.isMatched}
-              className={`aspect-square rounded-lg p-4 text-2xl shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-900 ${
+              className={`aspect-square rounded-md p-1 text-base shadow-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-900 sm:rounded-lg sm:p-4 sm:text-2xl ${
                 card.isMatched
                   ? "cursor-default bg-emerald-500 text-white"
                   : card.isFlipped
@@ -188,7 +188,7 @@ const MemoryCardMatch = () => {
             </button>
           ))}
         </div>
-        <div className="flex gap-2 mt-4">
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
           {Object.entries(LEVELS).map(([levelName, levelInfo]) => (
             <button
               key={levelName}
